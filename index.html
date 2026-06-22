@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title data-i18n="page-title">Co‑Virtue · Claridad colectiva para decisiones complejas</title>
+    <meta name="description" content="Toma mejores decisiones cuando pensar a solas ya no funciona. Co‑Virtue reúne pequeños grupos en diálogos guiados para encontrar claridad, perspectiva y acción frente a dilemas reales.">
+    <link rel="canonical" href="https://co-virtue.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://co-virtue.com/">
+    <meta property="og:title" content="Co‑Virtue · Claridad colectiva para decisiones complejas">
+    <meta property="og:description" content="Toma mejores decisiones cuando pensar a solas ya no funciona. Co‑Virtue reúne pequeños grupos en diálogos guiados para encontrar claridad, perspectiva y acción frente a dilemas reales.">
+    <meta property="og:image" content="https://co-virtue.com/group_web.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Co‑Virtue · Claridad colectiva para decisiones complejas">
+    <meta name="twitter:description" content="Toma mejores decisiones cuando pensar a solas ya no funciona. Co‑Virtue reúne pequeños grupos en diálogos guiados para encontrar claridad, perspectiva y acción frente a dilemas reales.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon and CSS -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/72ppi/Asset 3.png">
+    <link rel="apple-touch-icon" href="assets/144ppi/Asset 3.png">
+    <!-- Serve SVG as .ico fallback to prevent 404 -->
+    <link rel="shortcut icon" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=2.2.0">
+    
+    <!-- JS Controller -->
+    <script src="main.js?v=2.2.0" defer></script>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Co-Virtue",
+      "url": "https://co-virtue.com/",
+      "description": "Plataforma y círculos de diálogo socrático colectivo para la resolución de dilemas complejos.",
+      "author": {
+        "@type": "Person",
+        "name": "Carlos Solano"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Fixed Ambient Fire Orb Background -->
+    <div id="ambient-glow-container" aria-hidden="true">
+        <div id="fireOrb" class="fire-orb"></div>
+        <div id="fireOrbInner" class="fire-orb-inner"></div>
+        <div class="fire-particles" id="particles-container"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav id="nav">
+        <div class="nav-container">
+            <a href="#top" class="brand-link" aria-label="Co-Virtue — Inicio">
+                <img src="assets/SVG/Asset 3.svg" class="brand-mark" alt="Co-Virtue" width="34" height="34">
+            </a>
+            
+            <button class="menu-btn" id="menuBtn" aria-label="Menú" aria-expanded="false">☰</button>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#intro" data-i18n="nav-intro">El espacio</a>
+                <a href="#circle" data-i18n="nav-circle">Círculo abierto</a>
+                <a href="#library" data-i18n="nav-library">Biblioteca</a>
+                <a href="#about" data-i18n="nav-about">Sobre Carlos</a>
+                
+                <!-- Controls Row inside Menu -->
+                <div class="nav-controls">
+                    <button id="lang-toggle" class="control-btn" aria-label="Switch Language">EN</button>
+                    <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+                        <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" class="sun-glow"></circle>
+                            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" class="sun-rays"></path>
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="moon-shape"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <a href="#book" class="nav-cta" data-i18n="nav-cta">Reservar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 0: Hero -->
+    <header class="hero" id="top">
+        <div class="wrap hero-inner">
+            <!-- Mensaje introductorio actualizado -->
+            <span class="eyebrow reveal">Sabiduría colectiva</span>
+            <!-- Full brand logo (visual) + hidden h1 for SEO -->
+            <div class="hero-logo-wrap reveal">
+                <img src="assets/SVG/Asset 2.svg"
+                     class="hero-logo-img"
+                     alt="Co-Virtue"
+                     width="560"
+                     height="168">
+                <h1 class="sr-only">Co-Virtue</h1>
+            </div>
+            <p class="hero-sub reveal" data-i18n="hero-sub">Toma mejores decisiones cuando pensar a solas ya no funciona.</p>
+            <p class="hero-lede reveal" style="margin-top:20px" data-i18n="hero-lede-1">Reunimos pequeños grupos en diálogos estructurados para encontrar claridad, perspectiva y acción frente a dilemas reales.</p>
+            <div class="hero-actions reveal" style="margin-top: 40px;">
+                <a href="#book" class="btn btn-primary" data-i18n="hero-cta-book">Reservar mi círculo</a>
+                <a href="#library" class="btn btn-secondary" data-i18n="hero-cta-biblioteca">Explorar biblioteca</a>
+            </div>
+            
+            <div class="hero-urgency-notice reveal" id="hero-urgency">
+                <span class="ns-pulse-dot"></span>
+                <span>Próximo círculo: 24 de Junio · 4 cupos disponibles</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 0.5: Facilitator Trust Block -->
+    <section class="trust-guide-section" id="guide-preview">
+        <div class="wrap">
+            <div class="guide-preview-card reveal">
+                <div class="guide-avatar-wrap">
+                    <img src="carlos_web.jpg" alt="Carlos Solano" class="guide-avatar">
+                </div>
+                <div class="guide-preview-content">
+                    <span class="guide-badge" data-i18n="guide-badge">Tu Facilitador</span>
+                    <h3 class="guide-title" data-i18n="guide-title">Carlos Solano</h3>
+                    <p class="guide-subtitle" data-i18n="guide-subtitle">Físico & Asesor ESG. Más de una década facilitando diálogos y asesorando juntas directivas en la toma de decisiones difíciles.</p>
+                    <a href="#about" class="guide-link" data-i18n="guide-link-more">Conocer más sobre Carlos →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: El Espacio (Intro) -->
+    <section class="light" id="intro">
+        <div class="wrap-narrow">
+            <span class="eyebrow reveal" data-i18n="intro-eyebrow">Antes de explicar</span>
+            <h2 class="section-h reveal" data-i18n="intro-headline">¿Dónde se encuentra la claridad?</h2>
+            <div class="intro-body">
+                <p class="reveal" data-i18n="intro-text-1">Cuando una decisión compleja te da vueltas por semanas, acumular más información o consejos rara vez ayuda. El problema no es la falta de datos, sino la perspectiva desde la cual estás mirando.</p>
+                <p class="reveal" data-i18n="intro-text-2">Co-Virtue es un espacio de diálogo socrático estructurado para cambiar tu marco de visión en compañía de un grupo de práctica.</p>
+                
+                <div class="intro-scannable-grid reveal">
+                    <div class="intro-point">
+                        <strong data-i18n="intro-p1-title">Estructura Antipolarización</strong>
+                        <p data-i18n="intro-p1-desc">Los cuatro roles rotativos (Proponente, Escriba, Partera, Vibra) guían el diálogo sin luchas de poder ni debates de ego.</p>
+                    </div>
+                    <div class="intro-point">
+                        <strong data-i18n="intro-p2-title">Foco en la Virtud</strong>
+                        <p data-i18n="intro-p2-desc">Usas la biblioteca de virtudes filosóficas como un lente dinámico para iluminar el dilema desde otro ángulo.</p>
+                    </div>
+                    <div class="intro-point">
+                        <strong data-i18n="intro-p3-title">Claridad en una Tarde</strong>
+                        <p data-i18n="intro-p3-desc">Una sesión de 3 horas de práctica real y honesta rinde más que semanas enteras de sobreanálisis solitario.</p>
+                    </div>
+                </div>
+                
+                <p class="reveal font-serif-italic" style="margin-top: 32px;" data-i18n="intro-text-3">No es coaching. No es terapia. Es un círculo estructurado diseñado para recuperar el control de tu dilema y destrabar     <!-- Philosophy Teaser Block -->
+    <section class="philosophy-teaser" id="philosophy-section">
+        <div class="wrap-narrow">
+            <span class="eyebrow" data-i18n="philo-eyebrow">Ciencia y tradición</span>
+            <h3 data-i18n="philo-title">¿Cuál es el fundamento filosófico?</h3>
+            <p data-i18n="philo-desc">Nuestra práctica se apoya en la ciencia cognitiva de John Vervaeke y las tradiciones socráticas clásicas de diálogo.</p>
+            <div class="philo-actions">
+                <button id="toggle-philosophy-btn" class="btn btn-secondary" data-i18n="philo-btn-toggle" aria-expanded="false" aria-controls="philosophy-expanded-content">Explorar la filosofía de Co-Virtue</button>
+                <a href="assets/PDF/Asset 2.pdf" target="_blank" class="btn-link" data-i18n="philo-btn-pdf">Descargar PDF de Fundamentos →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collapsible Philosophy Content -->
+    <div id="philosophy-expanded-content">
+        <!-- Section 1b: Quizá ya lo conoces -->
+        <section class="light-2" id="recognition">
+            <div class="wrap-narrow">
+                <span class="eyebrow reveal" data-i18n="rec-eyebrow">Quizá ya lo conoces</span>
+                <h2 class="section-h reveal" data-i18n="rec-title">La práctica no empieza con una explicación. Empieza al notar y realmente sentir algo que ya conoces.</h2>
+                
+                <div class="q-list">
+                    <div class="q-item reveal">
+                        <p class="q-text" data-i18n="rec-q1-text">¿Has estado en una conversación donde emergió algo que ninguna persona trajo sola?</p>
+                        <p class="q-gloss" data-i18n="rec-q1-gloss">No un acuerdo. No alguien ganando el argumento. Algo <strong>nuevo</strong> — un significado que apareció en el espacio entre ustedes, que no pertenecía a nadie y los cambió o unió más a todos. Los filósofos llaman a esto <strong>transjetividad</strong>: significado que vive entre los sujetos, no dentro de ninguno.</p>
+                    </div>
+                    <div class="q-item reveal">
+                        <p class="q-text" data-i18n="rec-q2-text">¿Has sentido que algo más, entre ustedes, inclinaba la conversación hacia la verdad?</p>
+                        <p class="q-gloss" data-i18n="rec-q2-gloss">No tu ego, no el suyo. No planeaste lo que dijiste; vino a través de ti. A ese centro lo llamamos el <strong>Logos</strong>. En un Círculo Socrático encendemos un fuego y lo colocamos en medio del grupo: hace visible lo que emerge, y eventualmente se siente como si respondiera a través de todos.</p>
+                    </div>
+                    <div class="q-item reveal">
+                        <p class="q-text" data-i18n="rec-q3-text">¿Has elegido el coraje, o la paciencia, no como concepto, sino como un lente que lo cambió todo?</p>
+                        <p class="q-gloss" data-i18n="rec-q3-gloss">No aprender sobre la paciencia, sino habitarla — de modo que tu cuerpo se relaja, tu postura cambia, y tus próximas palabras provienen de un lugar desde el que no sueles hablar. Una virtud vivida durante una hora honesta enseña más que una decena de libros leídos en un mes.</p>
+                    </div>
+                </div>
+                
+                <p class="big-hook reveal" data-i18n="rec-hook">¿Alguna vez has <em>sentido</em> una virtud?</p>
+            </div>
+        </section>
+
+        <!-- Section 1c: Cuatro Modos de Saber -->
+        <section class="dark" id="knowing">
+            <div class="wrap-narrow">
+                <span class="eyebrow reveal" data-i18n="knowing-eyebrow">Por qué las palabras no alcanzan</span>
+                <h2 class="section-h reveal" data-i18n="knowing-title">Existen al menos cuatro modos de saber.</h2>
+                <p class="section-lede reveal" data-i18n="knowing-lede">Nuestra cultura supone que "saber que" — hechos, conceptos, definiciones — es el único conocimiento que cuenta. Pero la virtud vive principalmente en los tres modos que no caben en una oración. El trabajo del científico cognitivo John Vervaeke ilumina esta distinción.</p>
+                
+                <div class="knowing-grid">
+                    <div class="k-card reveal">
+                        <div class="k-tag" data-i18n="knowing-c1-tag">Saber que</div>
+                        <div class="k-name" data-i18n="knowing-c1-name">Lo proposicional</div>
+                        <p class="k-desc" data-i18n="knowing-c1-desc">Hechos, conceptos, definiciones. "El valor significa actuar con rectitud a pesar del miedo." Cierto — pero saberlo no te hace valiente. Aquí es donde la mayoría de la autoayuda se detiene.</p>
+                        <p class="k-ex" data-i18n="knowing-c1-ex">Ejemplo: leer que "la escucha profunda importa."</p>
+                    </div>
+                    
+                    <div class="k-card reveal">
+                        <div class="k-tag" data-i18n="knowing-c2-tag">Saber cómo</div>
+                        <div class="k-name" data-i18n="knowing-c2-name">Lo procedimental</div>
+                        <p class="k-desc" data-i18n="knowing-c2-desc">Habilidad construida a través de la repetición — el cuerpo moldeado por la práctica. No puedes leer cómo andar en bicicleta, ni cómo sostener a alguien en dolor. El círculo lo entrena a través de los cuatro roles rotativos.</p>
+                        <p class="k-ex" data-i18n="knowing-c2-ex">Ejemplo: la Partera aprendiendo a hacer emerger el significado, a través de cientos de preguntas reales hechas en círculo.</p>
+                    </div>
+                    
+                    <div class="k-card reveal">
+                        <div class="k-tag" data-i18n="knowing-c3-tag">Saber cómo se siente</div>
+                        <div class="k-name" data-i18n="knowing-c3-name">La Perspectiva</div>
+                        <p class="k-desc" data-i18n="knowing-c3-desc">Qué resalta, y desde dónde. Cuando eliges una virtud y miras tu dilema a través de ella, el dilema se ve distinto — no porque los hechos cambiaron, sino porque cambiaste el lugar desde donde miras.</p>
+                        <p class="k-ex" data-i18n="knowing-c3-ex">Ejemplo: el momento en que una conversación gira porque alguien nombra lo que todos sentían pero nadie había dicho.</p>
+                    </div>
+                    
+                    <div class="k-card reveal">
+                        <div class="k-tag" data-i18n="knowing-c4-tag">Saber siendo</div>
+                        <div class="k-name" data-i18n="knowing-c4-name">Lo participativo</div>
+                        <p class="k-desc" data-i18n="knowing-c4-desc">El fundamento de los otros tres. El momento en que dejas de observar el círculo y te conviertes en parte de lo que emerge — cuando el fuego está encendido y surge un significado compartido que ningún individuo trajo.</p>
+                        <p class="k-ex" data-i18n="knowing-c4-ex">Ejemplo: la sensación corporal, horas después, de que algo cambió en cómo sostienes una decisión — aunque no puedas decir qué.</p>
+                    </div>
+                </div>
+                
+                <p class="knowing-note reveal" data-i18n="knowing-note">El círculo engancha los cuatro a la vez. Por eso funciona — y por eso describirlo en palabras siempre se queda corto frente a vivirlo.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section 2: El Círculo (Interactive SVG roles diagram) -->
+    <section class="light" id="circle">
+        <div class="wrap">
+            <span class="eyebrow reveal">Cómo funciona el Círculo Abierto</span>
+            <h2 class="section-h reveal">Cuatro personas, una vela al centro y una virtud como brújula</h2>
+            <p class="section-lede reveal">Rotamos cuatro roles para que cada persona habite cada perspectiva antes de que el círculo se cierre. En 3 horas experimentarás presencia, escucha, claridad y resonancia. No necesitas saber nada de antemano.</p>
+            
+            <div class="circle-interactive-layout">
+                <!-- SVG Socratic Circle Diagram (Interactive) -->
+                <div class="circle-svg-container reveal">
+                    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama interactivo del círculo" class="interactive-circle-svg">
+                        <defs>
+                            <radialGradient id="flameGrad" cx="50%" cy="62%" r="55%">
+                                <stop offset="0%" stop-color="#FFD089"/>
+                                <stop offset="42%" stop-color="#E08A52"/>
+                                <stop offset="100%" stop-color="#C75B33"/>
+                            </radialGradient>
+                            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="var(--accent-ember)" stop-opacity=".25"/>
+                                <stop offset="70%" stop-color="var(--accent-ember)" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        
+                        <!-- Ambient Outer Glow -->
+                        <circle cx="250" cy="250" r="225" fill="url(#glow)" class="glow-bg"/>
+                        
+                        <!-- Dashed Circle Route -->
+                        <circle cx="250" cy="250" r="172" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4 8" class="dashed-route"/>
+                        
+                        <!-- Connection lines to roles -->
+                        <g stroke="var(--accent-ember)" stroke-opacity="0.3" stroke-width="1.5" class="connector-lines">
+                            <line x1="250" y1="250" x2="250" y2="92" id="line-1"/>
+                            <line x1="250" y1="250" x2="408" y2="250" id="line-2"/>
+                            <line x1="250" y1="250" x2="250" y2="408" id="line-3"/>
+                            <line x1="250" y1="250" x2="92" y2="250" id="line-4"/>
+                        </g>
+                        
+                        <!-- Role Node 1: Proponente (Top) -->
+                        <g class="role-node" data-role="1" tabindex="0" role="button" aria-label="Proponente">
+                            <circle cx="250" cy="92" r="52" class="node-circle stroke-sage"/>
+                            <text x="250" y="97" text-anchor="middle" class="node-text" data-i18n="circle-n1">Proponente</text>
+                        </g>
+                        
+                        <!-- Role Node 2: Escriba (Right) -->
+                        <g class="role-node" data-role="2" tabindex="0" role="button" aria-label="Escriba">
+                            <circle cx="408" cy="250" r="52" class="node-circle stroke-sage-deep"/>
+                            <text x="408" y="255" text-anchor="middle" class="node-text" data-i18n="circle-n2">Escriba</text>
+                        </g>
+                        
+                        <!-- Role Node 3: Parter@ (Bottom) -->
+                        <g class="role-node" data-role="3" tabindex="0" role="button" aria-label="Parter@">
+                            <circle cx="250" cy="408" r="52" class="node-circle stroke-ember"/>
+                            <text x="250" y="413" text-anchor="middle" class="node-text" data-i18n="circle-n3">Parter@</text>
+                        </g>
+                        
+                        <!-- Role Node 4: Vibra (Left) -->
+                        <g class="role-node" data-role="4" tabindex="0" role="button" aria-label="Vibra">
+                            <circle cx="92" cy="250" r="52" class="node-circle stroke-ember-soft"/>
+                            <text x="92" y="255" text-anchor="middle" class="node-text" data-i18n="circle-n4">Vibra</text>
+                        </g>
+                        
+                        <!-- Central Fire Candle (Logos) -->
+                        <g transform="translate(250,250)" class="central-logos-candle" id="logos-candle">
+                            <ellipse cx="0" cy="50" rx="30" ry="7" fill="rgba(199,91,51,.15)"/>
+                            <path d="M0,-62 C16,-38 34,-18 34,10 C34,36 19,52 0,52 C-19,52 -34,36 -34,10 C-34,-18 -16,-38 0,-62Z" fill="var(--accent-ember)" class="logos-flame-outer"/>
+                            <path d="M0,-26 C9,-10 18,2 18,18 C18,34 10,44 0,44 C-10,44 -18,34 -18,18 C-18,2 -9,-10 0,-26Z" fill="var(--ember-soft)" class="logos-flame-inner"/>
+                            <circle cx="0" cy="24" r="6" fill="#FFF" class="logos-core"/>
+                            <text x="0" y="16" text-anchor="middle" class="logos-text">Logos</text>
+                        </g>
+                    </svg>
+                </div>
+                
+                <!-- Dynamic Interactive Card next to SVG -->
+                <div class="circle-role-card-display reveal" id="circle-role-display-card">
+                    <div class="role-card-inner-glow">
+                        <span class="role-badge" id="display-role-badge">Rol I</span>
+                        <h3 class="role-card-title" id="display-role-title">Proponente</h3>
+                        <p class="role-card-desc" id="display-role-desc">Plantea la definición de la virtud como herramienta de navegación — la semilla con la que trabajará el círculo.</p>
+                        
+                        <div class="role-associated-virtue-box">
+                            <strong data-i18n="circle-virtue-label">Virtud Primaria:</strong>
+                            <span id="display-role-virtue">Presencia</span>
+                        </div>
+                        
+                        <div class="role-card-instruction-tip">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span data-i18n="circle-tip-prompt">Haz clic en los roles del círculo para explorarlos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="circle-note reveal" style="text-align: center; margin-top: 36px;" data-i18n="circle-note-footer">La misma situación, vista desde la paciencia, la justicia o el coraje, se ve distinta — no porque los hechos cambien, sino porque amplías tu rango de visión.</p>
+        </div>
+    </section>
+
+    <!-- Section 3: Qué cambia después -->
+    <section class="light-2" id="change">
+        <div class="wrap">
+            <span class="eyebrow reveal" data-i18n="change-eyebrow">Qué cambia después</span>
+            <h2 class="section-h reveal" data-i18n="change-title">No prometemos respuestas. Prometemos un cambio en cómo sostienes la pregunta y navegas una situación real.</h2>
+            <p class="section-lede reveal" data-i18n="change-lede">Quienes pasan por un círculo suelen describir su experiencia en términos parecidos.</p>
+            
+            <div class="benefit-grid">
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    <h3 data-i18n="change-b1-title">Claridad</h3>
+                    <p data-i18n="change-b1-desc">Sobre una decisión que llevaba tiempo dándote vueltas.</p>
+                </div>
+                
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <h3 data-i18n="change-b2-title">Una nueva perspectiva</h3>
+                    <p data-i18n="change-b2-desc">No porque los hechos hayan cambiado, sino porque cambió el lugar desde donde miras.</p>
+                </div>
+                
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a4 4 0 0 0-4 4c0 1.5-1 2.3-1.7 3.2A5 5 0 0 0 9 19h6a5 5 0 0 0 2.7-8.8C17 9.3 16 8.5 16 7a4 4 0 0 0-4-4Z"/>
+                        <path d="M9.5 22h5"/>
+                    </svg>
+                    <h3 data-i18n="change-b3-title">Menos carga mental</h3>
+                    <p data-i18n="change-b3-desc">La sensación de que el problema ya no pesa de la misma manera.</p>
+                </div>
+                
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>
+                        <path d="M8 9h8M8 13h5"/>
+                    </svg>
+                    <h3 data-i18n="change-b4-title">Ser escuchado de verdad</h3>
+                    <p data-i18n="change-b4-desc">Algo que se siente en el cuerpo antes de poder nombrarlo.</p>
+                </div>
+                
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="2.2"/>
+                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                        <path d="M12 5a7 7 0 0 1 7 7M5 12a7 7 0 0 1 7-7"/>
+                        <path d="m16 8 2.5-2.5"/>
+                    </svg>
+                    <h3 data-i18n="change-b5-title">Una herramienta práctica</h3>
+                    <p data-i18n="change-b5-desc">Para volver a usar la próxima vez que aparezca una decisión difícil.</p>
+                </div>
+                
+                <div class="benefit reveal">
+                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9c4 0 7 2.5 8.2 6"/>
+                        <path d="M21 12a9 9 0 0 1-9 9c-4 0-7-2.5-8.2-6"/>
+                        <path d="M20 3v4h-4M4 21v-4h4"/>
+                    </svg>
+                    <h3 data-i18n="change-b6-title">Un cambio sutil</h3>
+                    <p data-i18n="change-b6-desc">En cómo sostienes una sala, cuánto tardas en responder, qué ya no necesitas decir.</p>
+                </div>
+            </div>
+            
+            <p class="pull reveal" data-i18n="change-pull">Las decisiones más difíciles no están hechas para enfrentarse en soledad. Eso no es debilidad. Así ha funcionado siempre la sabiduría colectiva.</p>
+        </div>
+    </section>
+
+    <!-- Section 3.5: Testimonios -->
+    <section class="light" id="testimonials">
+        <div class="wrap">
+            <span class="eyebrow reveal" data-i18n="test-eyebrow">Experiencias reales</span>
+            <h2 class="section-h reveal" data-i18n="test-headline">La voz de quienes ya han participado</h2>
+            
+            <div class="testimonials-grid reveal">
+                <div class="testimonial-card">
+                    <p class="test-text" data-i18n="test-1-text">"Llegué al círculo con una decisión de junta directiva que me quitaba el sueño por semanas. El formato me obligó a escuchar sin responder inmediatamente, lo que destrabó una claridad que no había logrado solo."</p>
+                    <div class="test-author">
+                        <strong class="test-name" data-i18n="test-1-name">Carolina M.</strong>
+                        <span class="test-role" data-i18n="test-1-role">Directora de Operaciones & Fundadora</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="test-text" data-i18n="test-2-text">"La combinación de la biblioteca de virtudes con los roles rotativos saca la discusión del terreno de los egos. No es consultoría tradicional, es un espacio de sabiduría compartida de gran valor."</p>
+                    <div class="test-author">
+                        <strong class="test-name" data-i18n="test-2-name">Andrés F.</strong>
+                        <span class="test-role" data-i18n="test-2-role">Emprendedor & Inversionista</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="test-text" data-i18n="test-3-text">"Al principio me pareció retador el silencio estructurado, pero al final del día sentí una profunda descarga mental y una perspectiva totalmente diferente sobre mi dilema."</p>
+                    <div class="test-author">
+                        <strong class="test-name" data-i18n="test-3-name">Mariana G.</strong>
+                        <span class="test-role" data-i18n="test-3-role">Directora Creativa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3.6: Casos Reales & Testimonios Adicionales -->
+    <section class="light-2" id="cases-section">
+        <div class="wrap">
+            <span class="eyebrow reveal" data-i18n="cases-eyebrow">Historias de impacto</span>
+            <h2 class="section-h reveal" data-i18n="cases-title">Casos reales de estudio</h2>
+            <p class="section-lede reveal" data-i18n="cases-microcopy" style="max-width: 650px; margin: 0 auto 40px; text-align: center;">
+                Estas historias ilustran la aplicación práctica de Co-Virtue. Analizamos dilemas reales sin la interferencia del ego para destrabar la acción correcta.
+            </p>
+
+            <!-- Case Studies Grid -->
+            <div class="cases-grid reveal">
+                <div class="case-card">
+                    <div class="case-tag" data-i18n="case-1-tag">Tecnología & Scale-ups</div>
+                    <h3 class="case-card-title" data-i18n="case-1-title">El dilema de la pivotación</h3>
+                    <p class="case-dilema"><strong>Dilema:</strong> <span data-i18n="case-1-dilema">Elegir entre pivotar el producto principal de la startup o liquidar la ronda de inversión restante.</span></p>
+                    <p class="case-benefit"><strong>Resultado:</strong> <span data-i18n="case-1-outcome">Paciencia y Coraje. Se logró un consenso transparente para el pivote en 3 horas sin dañar la relación de socios.</span></p>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-tag" data-i18n="case-2-tag">Organizaciones & ESG</div>
+                    <h3 class="case-card-title" data-i18n="case-2-title">Reestructuración directiva</h3>
+                    <p class="case-dilema"><strong>Dilema:</strong> <span data-i18n="case-2-dilema">Rediseñar el organigrama del equipo directivo sin generar rumores de inestabilidad corporativa.</span></p>
+                    <p class="case-benefit"><strong>Resultado:</strong> <span data-i18n="case-2-outcome">Justicia y Veracidad. Transparencia radical y clara que eliminó la resistencia al cambio del equipo directivo.</span></p>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-tag" data-i18n="case-3-tag">Gobierno Corporativo</div>
+                    <h3 class="case-card-title" data-i18n="case-3-title">El dilema del crecimiento</h3>
+                    <p class="case-dilema"><strong>Dilema:</strong> <span data-i18n="case-3-dilema">Aceptar capital de un fondo agresivo o continuar bootstrapping a un ritmo sostenible.</span></p>
+                    <p class="case-benefit"><strong>Resultado:</strong> <span data-i18n="case-3-outcome">Templanza y Prudencia. Alineación con el propósito a largo plazo, evitando el burn-out del equipo.</span></p>
+                </div>
+            </div>
+
+            <!-- Additional Micro Testimonials Carousel / Scroll -->
+            <div class="compact-testimonials-wrap reveal" style="margin-top: 60px;">
+                <h4 class="compact-testimonials-title" data-i18n="compact-test-section-title" style="text-align: center; font-family: var(--serif); font-size: 20px; margin-bottom: 24px; color: var(--text-primary);">Perspectivas adicionales</h4>
+                <div class="compact-testimonials-scroll">
+                    <div class="compact-test-card">
+                        <div class="compact-avatar-init">SV</div>
+                        <div class="compact-details">
+                            <strong data-i18n="test-4-name">Sofia V.</strong>
+                            <span data-i18n="test-4-role">VP de Producto</span>
+                            <p data-i18n="test-4-text">"El silencio estructurado me permitió escuchar ideas que usualmente descarto por ego."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="compact-test-card">
+                        <div class="compact-avatar-init">DR</div>
+                        <div class="compact-details">
+                            <strong data-i18n="test-5-name">Diego R.</strong>
+                            <span data-i18n="test-5-role">Director Financiero</span>
+                            <p data-i18n="test-5-text">"Desbloqueamos un dilema de presupuesto en una tarde. La relación coste-tiempo es excelente."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="compact-test-card">
+                        <div class="compact-avatar-init">ET</div>
+                        <div class="compact-details">
+                            <strong data-i18n="test-6-name">Elena T.</strong>
+                            <span data-i18n="test-6-role">Consultora Organizacional</span>
+                            <p data-i18n="test-6-text">"La brújula de virtudes le da una estructura objetiva que los equipos de trabajo agradecen."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: La Biblioteca de Virtudes -->
+    <section class="dark" id="library">
+        <div class="wrap-narrow">
+            <span class="eyebrow reveal" data-i18n="lib-eyebrow">La biblioteca de virtudes</span>
+            <h2 class="section-h reveal lib-intro" data-i18n="lib-title">Más de cuarenta virtudes, en ocho familias.</h2>
+            <p class="section-lede reveal" data-i18n="lib-lede">De tradiciones que abarcan miles de años y varios continentes. Cada familia ofrece un ángulo distinto sobre la misma pregunta humana: ¿cómo se actúa bien cuando las reglas no alcanzan?</p>
+            
+            <!-- Grid of 8 families (Buttons) -->
+            <div class="lib-buttons" id="libButtons">
+                <button class="lib-btn active" data-family="0" data-i18n="lib-b1">Griega clásica</button>
+                <button class="lib-btn" data-family="1" data-i18n="lib-b2">Trascendentales</button>
+                <button class="lib-btn" data-family="2" data-i18n="lib-b3">Romana y estoica</button>
+                <button class="lib-btn" data-family="3" data-i18n="lib-b4">Teológica y relacional</button>
+                <button class="lib-btn" data-family="4" data-i18n="lib-b5">Medieval y escolástica</button>
+                <button class="lib-btn" data-family="5" data-i18n="lib-b6">Oriental</button>
+                <button class="lib-btn" data-family="6" data-i18n="lib-b7">Psicología moral moderna</button>
+                <button class="lib-btn" data-family="7" data-i18n="lib-b8">Cívica y democrática</button>
+            </div>
+            
+            <!-- Search bar -->
+            <div class="lib-search-container reveal">
+                <input type="text" id="lib-search" class="form-input search-input" placeholder="Buscar virtud (ej: Coraje, Templanza)..." data-i18n="lib-search-placeholder">
+            </div>
+
+            <!-- Result detail box -->
+            <div class="lib-panel reveal" id="libPanel">
+                <div class="lib-panel-inner">
+                    <h3 class="lib-panel-fam" id="lib-family-title">Griega clásica</h3>
+                    <p class="lib-panel-desc" id="lib-family-desc">Carácter y juicio para la vida práctica.</p>
+                    <div class="virtues-grid" id="virtues-grid">
+                        <!-- Dynamically populated via main.js -->
+                    </div>
+                </div>
+            </div>
+            
+            <p class="lib-q reveal" data-i18n="lib-q">No hay una virtud "correcta". Hay una que, hoy, te llama.</p>
+        </div>
+    </section>
+
+    <!-- Section 5: Dónde Funciona -->
+    <section class="dark-alt" id="where">
+        <div class="wrap">
+            <span class="eyebrow reveal" data-i18n="where-eyebrow">Dónde funciona</span>
+            <h2 class="section-h reveal" data-i18n="where-title">El mismo círculo, distintas mesas.</h2>
+            <p class="section-lede reveal" data-i18n="where-lede">La estructura es la misma — cuatro roles, una virtud, un dilema real. Lo que cambia es la mesa en la que se sienta el grupo.</p>
+            
+            <div class="app-grid">
+                <!-- Card 1: Organizations -->
+                <div class="app-card reveal">
+                    <div class="app-num" data-i18n="where-c1-num">Organizaciones</div>
+                    <h3 data-i18n="where-c1-title">Decisiones difíciles en equipos de liderazgo</h3>
+                    <p data-i18n="where-c1-desc">Cuando una junta o un comité está atorado entre dos buenos caminos, las reuniones más largas no resuelven. El círculo ofrece otra estructura para decidir, sin que se vuelva una batalla de jerarquías.</p>
+                    <div class="app-tag-list" data-i18n="where-c1-tags">Comités · juntas directivas · equipos de fundadores · decisiones de estrategia, sucesión o cambio cultural.</div>
+                </div>
+                
+                <!-- Card 2: Communities -->
+                <div class="app-card reveal">
+                    <div class="app-num" data-i18n="where-c2-num">Comunidades</div>
+                    <h3 data-i18n="where-c2-title">Resolución de conflictos sin polarizar</h3>
+                    <p data-i18n="where-c2-desc">Cuando dos posiciones se han endurecido en una comunidad u organización, el debate profundiza las trincheras. El círculo enfoca al grupo en una virtud compartida antes que en quién tiene la razón.</p>
+                    <div class="app-tag-list" data-i18n="where-c2-tags">Conflictos vecinales · disputas en ONG y fundaciones · tensiones entre cofundadores · diálogos cívicos y comunitarios.</div>
+                </div>
+                
+                <!-- Card 3: Relationships -->
+                <div class="app-card reveal">
+                    <div class="app-num" data-i18n="where-c3-num">Vínculos cercanos</div>
+                    <h3 data-i18n="where-c3-title">Dinámicas personales y de grupos pequeños</h3>
+                    <p data-i18n="where-c3-desc">Una pareja en una decisión importante. Amigos que posponen una conversación. El mismo formato funciona — con más intimidad — para las conversaciones que más importan en la vida privada.</p>
+                    <div class="app-tag-list" data-i18n="where-c3-tags">Parejas · familias · grupos de práctica · círculos de pares · acompañamiento entre amigos en transiciones de vida.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Quién sostiene el espacio (Sobre Carlos) -->
+    <section class="light" id="about">
+        <div class="wrap">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img class="about-portrait reveal" src="carlos_web.jpg" alt="Carlos Solano, físico y facilitador de Co-Virtue" loading="lazy" width="1024" height="1024">
+                    <img class="about-group reveal" src="group_web.jpg" alt="Grupo de práctica de Co-Virtue en un retiro internacional" loading="lazy" width="1024" height="1024">
+                    <p class="about-caption reveal" data-i18n="about-caption">Retiro de práctica · grupo internacional, 2026</p>
+                </div>
+                <div class="about-text reveal">
+                    <span class="eyebrow" data-i18n="about-eyebrow">Quién sostiene este espacio</span>
+                    <h2 data-i18n="about-title">Soy Carlos.</h2>
+                    <p class="role-title" data-i18n="about-role">Físico · Practicante</p>
+                    <p data-i18n="about-text-1">Paso mis días entre dos mundos: una carrera de más de una década en consultoría ESG (ambiental, social y de gobernanza) e inversión de impacto — asesorando firmas, construyendo herramientas de medición, presentando en paneles — y una práctica más callada, en círculos de diálogo, que llevo años cultivando.</p>
+                    <p data-i18n="about-text-2">Durante años ayudé a organizaciones a medir su impacto en el mundo, sin entender del todo el impacto que ese trabajo tenía en mí. Trabajar con realidades socioambientales difíciles te enfrenta a algo que las hojas de cálculo no miden.</p>
+                    <p class="q-em" data-i18n="about-quote">"Las herramientas más profundas para navegar la vida no viven en la cabeza de ninguna persona."</p>
+                    <p data-i18n="about-text-3">A través de los círculos de práctica, y del trabajo del científico cognitivo John Vervaeke, sigo descubriendo lo mismo: viven en el espacio honesto y estructurado entre personas dispuestas a seguir la verdad adonde vaya.</p>
+                    <p data-i18n="about-text-4">Co-Virtue es cómo ofrezco ese espacio. Sigo caminando este mismo camino con cada grupo — no como guía que ya llegó, sino como practicante que sigue practicando. La medida del impacto, hoy, no la tomo en hojas de cálculo. La tomo en la calidad de atención que las personas comparten frente a sus decisiones más difíciles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Reserva -->
+    <section class="dark" id="book">
+        <div class="wrap">
+            <span class="eyebrow reveal" data-i18n="book-eyebrow">Cómo reservar tu lugar</span>
+            <h2 class="section-h reveal" data-i18n="book-title">Trae tu dilema. La estructura se encarga del resto.</h2>
+            <p class="section-lede reveal" data-i18n="book-lede">Los cupos son limitados — entre cuatro y veinte personas por sesión — para preservar la calidad del espacio.</p>
+            
+            <div class="book-grid">
+                <div class="book-col reveal">
+                    <h3 data-i18n="book-col1-title">Qué traer</h3>
+                    <ul class="bring-list">
+                        <li data-i18n="book-bring-1">Un dilema real, algo que de verdad estés cargando.</li>
+                        <li data-i18n="book-bring-2">Ropa cómoda y abrigada.</li>
+                        <li data-i18n="book-bring-3">Un cuaderno y un lápiz (habrá copias adicionales).</li>
+                        <li data-i18n="book-bring-4">Una mente abierta, sin prisa por estar en otro lugar.</li>
+                    </ul>
+                </div>
+                
+                <div class="book-col reveal">
+                    <h3 data-i18n="book-details-title">Detalles prácticos</h3>
+                    <div class="book-list">
+                        <div class="book-row">
+                            <div class="bl" data-i18n="book-detail-1-l">Duración mínima</div>
+                            <div class="bv" data-i18n="book-detail-1-v">~3 horas</div>
+                        </div>
+                        <div class="book-row">
+                            <div class="bl">
+                                <span data-i18n="book-detail-2-l">Aporte sugerido</span>
+                                <small data-i18n="book-detail-2-sub">Escala móvil, a voluntad</small>
+                            </div>
+                            <div class="bv" data-i18n="book-detail-2-v">$60–100k COP</div>
+                        </div>
+                        <div class="book-row">
+                            <div class="bl" data-i18n="book-detail-3-l">Idioma</div>
+                            <div class="bv" data-i18n="book-detail-3-v">Español o inglés</div>
+                        </div>
+                    </div>
+                    <p class="access-note" data-i18n="book-access-note">Si el costo es una barrera, dilo. Estas prácticas han pertenecido a todos durante miles de años — no deberían depender del ingreso.</p>
+                    
+                    <!-- Reservation Form -->
+                    <div class="reserva-card-wrap">
+                        <!-- Urgency / Next Session Banner -->
+                        <div class="next-session-banner reveal">
+                            <div class="ns-status-badge">
+                                <span class="ns-pulse-dot"></span>
+                                <span data-i18n="ns-badge-label">Próxima sesión confirmada</span>
+                            </div>
+                            <div class="ns-info-grid">
+                                <div class="ns-info-item">
+                                    <span class="ns-label" data-i18n="ns-date-label">FECHA</span>
+                                    <strong class="ns-value" id="next-session-date">Miércoles 24 de Junio</strong>
+                                </div>
+                                <div class="ns-info-item">
+                                    <span class="ns-label" data-i18n="ns-time-label">HORA</span>
+                                    <strong class="ns-value" id="next-session-time">18:00 (Hora COL)</strong>
+                                </div>
+                                <div class="ns-info-item">
+                                    <span class="ns-label" data-i18n="ns-spots-label">CUPOS DISPONIBLES</span>
+                                    <strong class="ns-value highlight-ember" id="next-session-spots">4 cupos</strong>
+                                </div>
+                            </div>
+                            <p class="ns-urgency-note" data-i18n="ns-urgency-note">Los círculos son de cupo limitado (4-6 personas) para asegurar la profundidad del diálogo.</p>
+                        </div>
+                        
+                        <h4 data-i18n="reserva-card-title" class="reserva-card-title">Formulario de Reserva</h4>
+                        <form id="reservation-form" class="reserva-form">
+                            <div class="form-group">
+                                <label for="contact-name" class="form-label" data-i18n="reserva-label-name">Nombre completo</label>
+                                <input type="text" id="contact-name" name="nombre" class="form-input" placeholder="Ej: Carlos Solano" required data-i18n="reserva-placeholder-name" autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email" class="form-label" data-i18n="reserva-label-email">Correo electrónico</label>
+                                <input type="email" id="contact-email" name="email" class="form-input" placeholder="Ej: hola@co-virtue.com" required data-i18n="reserva-placeholder-email" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="session-slot" class="form-label" data-i18n="reserva-label-slot">Selecciona una sesión</label>
+                                <select id="session-slot" class="form-input" required name="sesion">
+                                    <option value="" disabled selected data-i18n="reserva-slot-placeholder">Elige una fecha...</option>
+                                    <option value="miercoles-18" data-i18n="reserva-slot-1">Miércoles 24 de Junio, 18:00 (4 cupos)</option>
+                                    <option value="sabado-10" data-i18n="reserva-slot-2">Sábado 27 de Junio, 10:00 (6 cupos)</option>
+                                    <option value="corporativo" data-i18n="reserva-slot-3">Sesión Corporativa / Organizaciones (A convenir)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contribution-slider" class="form-label">
+                                    <span data-i18n="reserva-label-contribution">Tu aporte (Escala móvil):</span> 
+                                    <strong id="contribution-display">$80,000 COP</strong>
+                                </label>
+                                <input type="range" id="contribution-slider" class="form-slider" min="60000" max="100000" step="10000" value="80000" name="aporte">
+                                <div class="slider-labels">
+                                    <span>$60k</span>
+                                    <span>$80k</span>
+                                    <span>$100k</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message" class="form-label" data-i18n="reserva-label-message">Describe brevemente tu dilema</label>
+                                <textarea id="contact-message" name="dilema" class="form-input form-textarea" placeholder="Describe aquí tu dilema (opcional y confidencial)..." data-i18n="reserva-placeholder-message"></textarea>
+                            </div>
+                            <button type="submit" id="contact-submit-btn" class="btn btn-primary submit-btn" data-i18n="reserva-btn-submit">Enviar Solicitud</button>
+                        </form>
+                        
+                        <!-- Satisfaction Guarantee Badge -->
+                        <div class="guarantee-badge-wrap">
+                            <svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span data-i18n="guarantee-text">Garantía de Valor: Si al finalizar el círculo sientes que no aportó claridad a tu dilema, te devolvemos el 100% de tu aporte sin preguntas.</span>
+                        </div>
+                        
+                        <!-- Success feedback element -->
+                        <div id="reserva-success-msg" class="reserva-success-msg" style="display:none;">
+                            <h4 data-i18n="reserva-success-title">¡Solicitud recibida!</h4>
+                            <p data-i18n="reserva-success-desc">Te escribiremos en las próximas 24 horas para coordinar tu participación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="closing-line reveal" data-i18n="book-closing">No hay nada que dominar aquí. Ven con curiosidad, no para tener razón.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-about-box">
+                    <div class="foot-brand">
+                        <img src="assets/SVG/Asset 2.svg" class="brand-mark" alt="Co-Virtue" width="153" height="34">
+                    </div>
+                    <p data-i18n="foot-desc" style="margin-top: 14px;">Una invitación a pensar mejor, en compañía. Círculos Socráticos para cultivar la sabiduría de forma colectiva.</p>
+                </div>
+                
+                <div class="foot-links-row">
+                    <div class="foot-col">
+                        <h5 data-i18n="foot-header-explore">Explorar</h5>
+                        <a href="#intro" data-i18n="nav-intro">El espacio</a>
+                        <a href="#circle" data-i18n="nav-circle">El círculo</a>
+                        <a href="#change" data-i18n="nav-change">Qué cambia</a>
+                        <a href="#where" data-i18n="nav-where">Dónde funciona</a>
+                        <a href="#about" data-i18n="nav-about">Sobre Carlos</a>
+                    </div>
+                    <div class="foot-col">
+                        <h5 data-i18n="foot-header-reserve">Reservar</h5>
+                        <a href="#book" data-i18n="nav-cta">Reservar tu lugar</a>
+                        <a href="assets/PDF/Asset 2.pdf" target="_blank" data-i18n="hero-cta-biblioteca">Biblioteca de virtudes</a>
+                        <a href="mailto:hola@co-virtue.com" class="footer-email">hola@co-virtue.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="foot-bottom">
+                <p data-i18n="foot-copyright">© 2026 Co-Virtue · co-virtue.com</p>
+                <p data-i18n="foot-tagline">Las decisiones más difíciles no están hechas para enfrentarse en soledad.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Floating CTA for Conversion -->
+    <div id="sticky-cta" class="sticky-cta-container">
+        <a href="#book" class="btn btn-primary" data-i18n="hero-cta-book">Reservar mi círculo</a>
+    </div>
+
+</body>
+</html>

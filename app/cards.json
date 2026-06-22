@@ -1,0 +1,38 @@
+[
+    {
+        "category": "assumptions",
+        "category_en": "ASSUMPTIONS",
+        "text": "¿Qué es lo que estás asumiendo como una restricción inalterable que, de hecho, podría cambiar mañana?",
+        "text_en": "What are you assuming is an unalterable constraint that could actually change tomorrow?"
+    },
+    {
+        "category": "assumptions",
+        "category_en": "ASSUMPTIONS",
+        "text": "¿Qué perderías si abandonaras la necesidad de tener la razón en esta situación?",
+        "text_en": "What would you lose if you let go of the need to be right in this situation?"
+    },
+    {
+        "category": "perspective",
+        "category_en": "PERSPECTIVE",
+        "text": "Si miraras tu dilema a través de la virtud del Coraje absoluto, ¿qué cambiaría en tu próxima acción?",
+        "text_en": "If you looked at your dilemma through the lens of absolute Courage, what would change about your next step?"
+    },
+    {
+        "category": "perspective",
+        "category_en": "PERSPECTIVE",
+        "text": "Si este dilema le perteneciera a alguien a quien respetas profundamente, ¿qué consejo le darías en silencio?",
+        "text_en": "If this dilemma belonged to someone you respect deeply, what silent advice would you offer them?"
+    },
+    {
+        "category": "action",
+        "category_en": "ACTION",
+        "text": "¿Cuál es un paso tan pequeño e inmediato que no requiere debate lógico, pero que avanza hacia la claridad?",
+        "text_en": "What is a step so small and immediate that it requires no logical debate, yet moves you toward clarity?"
+    },
+    {
+        "category": "action",
+        "category_en": "ACTION",
+        "text": "¿Qué parte de ti debe ser dejada atrás para poder resolver este conflicto?",
+        "text_en": "What part of yourself must be left behind in order to resolve this conflict?"
+    }
+]

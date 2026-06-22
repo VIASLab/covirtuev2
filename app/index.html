@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-Virtue · Plataforma de Práctica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    
+    <!-- Core and Local Styles -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css?v=2.1.7">
+    <link rel="stylesheet" href="app.css?v=1.0.3">
+    
+    <!-- Supabase and Config Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body class="app-body">
+
+    <!-- Fixed Ambient Fire Orb Background -->
+    <div id="ambient-glow-container" aria-hidden="true">
+        <div id="fireOrb" class="fire-orb"></div>
+        <div id="fireOrbInner" class="fire-orb-inner"></div>
+        <div class="fire-particles" id="particles-container"></div>
+    </div>
+
+    <!-- App Navigation -->
+    <nav class="app-nav">
+        <div class="app-nav-container">
+            <div class="brand-group">
+                <a href="../index.html" class="brand-link">
+                    <img src="../assets/SVG/Asset 2.svg" class="brand-mark" alt="Co-Virtue" width="153" height="34">
+                </a>
+                <span class="app-badge">Plataforma de Práctica</span>
+            </div>
+            
+            <!-- Desktop Centered Tabs -->
+            <div class="app-nav-links desktop-only">
+                <button class="app-nav-btn active" data-tab="dashboard">
+                    <span class="icon">⌂</span> <span class="tab-label" data-i18n="tab-dash">Escritorio</span>
+                </button>
+                <button class="app-nav-btn" data-tab="altar">
+                    <span class="icon">✎</span> <span class="tab-label" data-i18n="tab-altar">Altar de Dilemas</span>
+                </button>
+                <button class="app-nav-btn" data-tab="deck">
+                    <span class="icon">🎴</span> <span class="tab-label" data-i18n="tab-deck">Cartas de Reflexión</span>
+                </button>
+                <button class="app-nav-btn cta-btn" data-tab="circle">
+                    <span class="icon">🔥</span> <span class="tab-label" data-i18n="tab-circle">Entrar al Círculo</span>
+                </button>
+            </div>
+
+            <div class="app-controls">
+                <button id="app-lang-toggle" class="control-btn">EN</button>
+                <button id="auth-btn" class="control-btn" data-i18n="auth-btn-login">Entrar</button>
+                <span id="user-display" class="user-email-display" style="display: none;"></span>
+                <a href="../index.html#book" class="exit-btn" title="Salir de la Plataforma" aria-label="Salir de la Plataforma">✕</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation Tab Bar -->
+    <div class="app-nav-links mobile-only">
+        <button class="app-nav-btn active" data-tab="dashboard">
+            <span class="icon">⌂</span> <span class="tab-label" data-i18n="tab-dash">Escritorio</span>
+        </button>
+        <button class="app-nav-btn" data-tab="altar">
+            <span class="icon">✎</span> <span class="tab-label" data-i18n="tab-altar">Altar de Dilemas</span>
+        </button>
+        <button class="app-nav-btn" data-tab="deck">
+            <span class="icon">🎴</span> <span class="tab-label" data-i18n="tab-deck">Cartas de Reflexión</span>
+        </button>
+        <button class="app-nav-btn cta-btn" data-tab="circle">
+            <span class="icon">🔥</span> <span class="tab-label" data-i18n="tab-circle">Entrar al Círculo</span>
+        </button>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <main class="app-workspace wrap">
+        
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="app-tab-content active">
+            <div class="dashboard-grid">
+                <!-- Welcome & Stats -->
+                <div class="dash-card welcome-card">
+                    <span class="eyebrow" data-i18n="dash-eyebrow">Bienvenido de nuevo</span>
+                    <h2 class="dash-h" data-i18n="dash-greeting">Tu Práctica Contemplativa</h2>
+                    <p class="dash-p" data-i18n="dash-sub">El camino de la sabiduría colectiva no es lineal. Es una espiral de atención, honestidad y presencia.</p>
+                    
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-sessions">4</span>
+                            <span class="stat-label" data-i18n="stat-c-sessions">Círculos Completados</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-virtues">5</span>
+                            <span class="stat-label" data-i18n="stat-c-virtues">Virtudes Cultivadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-streak">28d</span>
+                            <span class="stat-label" data-i18n="stat-c-streak">Última Integración</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virtue Compass (Interactive Graphic) -->
+                <div class="dash-card compass-card">
+                    <h3 class="card-title" data-i18n="compass-title">Brújula de Virtud</h3>
+                    <p class="card-subtitle" data-i18n="compass-subtitle">Muestra las familias de virtudes que has trabajado en tus dilemas. Crece con cada sesión para guiar tu equilibrio personal.</p>
+                    <div class="canvas-container">
+                        <canvas id="virtueCompassCanvas" width="340" height="340"></canvas>
+                    </div>
+                    <div class="compass-legend" id="compass-legend-container">
+                        <!-- Legend items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Recent Scrolls (Archives) -->
+                <div class="dash-card scrolls-card">
+                    <h3 class="card-title" data-i18n="scrolls-title">El Pergamino del Escriba</h3>
+                    <p class="card-subtitle" data-i18n="scrolls-subtitle">Tus revelaciones y notas clave de sesiones pasadas (Anónimas).</p>
+                    <div class="scrolls-list" id="past-scrolls-list">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Dilemma Entry -->
+                <div class="dash-card active-dilemma-card">
+                    <h3 class="card-title" data-i18n="act-dilemma-title">Dilema Activo</h3>
+                    <p class="card-subtitle" data-i18n="act-dilemma-subtitle">El foco actual de tu atención antes de entrar al círculo.</p>
+                    <div class="dilemma-preview-box" id="dilemma-preview-box">
+                        <p class="empty-dilemma-text" data-i18n="dilemma-empty">No has definido un dilema activo. Tómate unos minutos en el Altar para formularlo.</p>
+                        <button class="btn btn-secondary btn-sm" onclick="appNavToTab('altar')" data-i18n="dilemma-btn-create">Definir Dilema</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: ALTAR DE DILEMAS ==================== -->
+        <section id="tab-altar" class="app-tab-content">
+            <div class="altar-layout">
+                <div class="altar-form-panel dash-card">
+                    <span class="eyebrow" data-i18n="altar-eyebrow">El Espacio del Alquimista</span>
+                    <h2 class="section-h" data-i18n="altar-title">Formula tu Dilema Real</h2>
+                    <p class="section-lede" data-i18n="altar-sub">Un dilema real no es una pregunta técnica. Es una encrucijada donde dos valores u opciones importantes entran en conflicto. Redáctalo con honestidad.</p>
+                    
+                    <form id="altar-dilemma-form" class="altar-form">
+                        <div class="form-group">
+                            <label for="dilemma-title" data-i18n="dilemma-label-title">Título Corto</label>
+                            <input type="text" id="dilemma-title" class="form-input" placeholder="Ej: Transición de carrera vs Estabilidad" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="dilemma-content" data-i18n="dilemma-label-desc">El Conflicto Principal</label>
+                            <textarea id="dilemma-content" class="form-input form-textarea" placeholder="¿Cuáles son las fuerzas en tensión? ¿Por qué pensar a solas ya no funciona?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="dilemma-virtue" data-i18n="dilemma-label-virtue">Virtud de Enfoque Seleccionada</label>
+                            <select id="dilemma-virtue" class="form-input">
+                                <option value="wisdom" data-i18n="opt-wisdom">Sabiduría (Griega Clásica)</option>
+                                <option value="courage" data-i18n="opt-courage">Coraje (Griega Clásica)</option>
+                                <option value="patience" data-i18n="opt-patience">Paciencia (Medieval)</option>
+                                <option value="justice" data-i18n="opt-justice">Justicia (Cívica)</option>
+                                <option value="humility" data-i18n="opt-humility">Humildad (Medieval)</option>
+                                <option value="equanimity" data-i18n="opt-equanimity">Ecuanimidad (Stoica)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-i18n="dilemma-btn-save">Consagrar Dilema</button>
+                    </form>
+                </div>
+
+                <div class="altar-letters-panel">
+                    <!-- Transjective Letter Section -->
+                    <div class="dash-card letter-card">
+                        <h3 class="card-title" data-i18n="letter-title">Carta Transjetiva</h3>
+                        <p class="card-subtitle" data-i18n="letter-sub">Escríbete una carta para el futuro al finalizar tu círculo. Te llegará en 30 días.</p>
+                        
+                        <div id="letter-input-area">
+                            <textarea id="transjective-letter-content" class="form-input form-textarea" placeholder="Escribe tus intenciones, qué virtud encarnarás hoy y qué esperas ver cuando esta carta sea enviada..." required></textarea>
+                            <button id="send-letter-btn" class="btn btn-secondary" style="margin-top: 14px;" data-i18n="letter-btn-send">Sellar Carta (30 Días)</button>
+                        </div>
+                        
+                        <div id="letter-success-box" class="reserva-success-msg" style="display:none; margin-top:20px;">
+                            <h4 data-i18n="letter-success-t">¡Carta Sellada!</h4>
+                            <p data-i18n="letter-success-d">El remitente transjetivo ha guardado tu carta. Será liberada y enviada a tu email en 30 días.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: DECK DE REFLEXION ==================== -->
+        <section id="tab-deck" class="app-tab-content">
+            <div class="deck-layout">
+                <div class="deck-intro">
+                    <span class="eyebrow" data-i18n="deck-eyebrow">El Mazo de la Partera</span>
+                    <h2 class="section-h" data-i18n="deck-title">Cartas de Reflexión Socrática</h2>
+                    <p class="section-lede" data-i18n="deck-sub">Preguntas generativas diseñadas para abrir grietas en tus suposiciones lógicas. Elige tu mazo, respira hondo y saca una carta cuando te sientas atorado en tu dilema.</p>
+                    
+                    <div class="deck-filters">
+                        <button class="lib-btn active" data-deck-filter="all" data-i18n="deck-f-all">Todas</button>
+                        <button class="lib-btn" data-deck-filter="assumptions" data-i18n="deck-f-ass">Suposiciones</button>
+                        <button class="lib-btn" data-deck-filter="perspective" data-i18n="deck-f-per">Perspectiva</button>
+                        <button class="lib-btn" data-deck-filter="action" data-i18n="deck-f-act">Acción</button>
+                    </div>
+                    
+                    <button id="draw-card-btn" class="btn btn-primary" style="margin-top: 30px;" data-i18n="deck-draw-btn">Sacar una Carta</button>
+                </div>
+
+                <!-- Interactive Flip Card -->
+                <div class="card-display-container">
+                    <div class="reflection-card-outer" id="reflection-card-element">
+                        <div class="reflection-card-inner">
+                            <!-- Front (Back of card design) -->
+                            <div class="reflection-card-front">
+                                <div class="card-pattern">
+                                    <img src="../assets/SVG/Asset 2.svg" class="card-logo" alt="Co-Virtue" width="140" height="31">
+                                    <div class="pulse-ember"></div>
+                                </div>
+                            </div>
+                            <!-- Back (Card prompt content) -->
+                            <div class="reflection-card-back">
+                                <div class="card-back-content">
+                                    <span class="card-category" id="card-display-category">PERSPECTIVA</span>
+                                    <p class="card-prompt" id="card-display-prompt">¿Qué es lo que estás asumiendo como inamovible que, de hecho, podría cambiar mañana?</p>
+                                    <div class="card-footer-decor">
+                                        <span>Co-Virtue Practice</span>
+                                        <span>🎴</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: SOCRATIC LIVE CIRCLE ==================== -->
+        <section id="tab-circle" class="app-tab-content">
+            <div class="circle-workspace-grid">
+                
+                <!-- Centerpiece: Audio-Reactive Flame Portal -->
+                <div class="circle-main-room dash-card">
+                    <div class="room-header">
+                        <div class="live-status">
+                            <span class="live-pulse"></span>
+                            <span data-i18n="circle-status">Círculo Abierto: En curso</span>
+                        </div>
+                        <div class="cohort-count">
+                            <span>👥 4/4 Practicantes</span>
+                        </div>
+                    </div>
+
+                    <!-- WebGL/SVG Glowing logos centerpiece -->
+                    <div class="centerpiece-portal">
+                        <!-- Virtual seats surrounding flame -->
+                        <div class="cohort-ring">
+                            <div class="seat seat-top active" id="seat-1" title="Scribe (Carlos)">
+                                <div class="avatar">C</div>
+                                <span class="seat-role-label">Scribe</span>
+                            </div>
+                            <div class="seat seat-right" id="seat-2" title="Midwife (Elena)">
+                                <div class="avatar">E</div>
+                                <span class="seat-role-label">Midwife</span>
+                            </div>
+                            <div class="seat seat-bottom" id="seat-3" title="Vibe (Mateo)">
+                                <div class="avatar">M</div>
+                                <span class="seat-role-label">Vibe</span>
+                            </div>
+                            <div class="seat seat-left" id="seat-4" title="Proponent (Tú)">
+                                <div class="avatar self">T</div>
+                                <span class="seat-role-label">Proponent</span>
+                            </div>
+                        </div>
+
+                        <!-- Reactive SVG Candle Flame -->
+                        <div class="logos-fire-container">
+                            <svg viewBox="0 0 200 200" id="logos-live-candle" class="live-candle-svg">
+                                <defs>
+                                    <radialGradient id="liveFlameGrad" cx="50%" cy="62%" r="55%">
+                                        <stop offset="0%" stop-color="#FFF0CC"/>
+                                        <stop offset="35%" stop-color="#FFD089"/>
+                                        <stop offset="70%" stop-color="#E08A52"/>
+                                        <stop offset="100%" stop-color="#C75B33" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <radialGradient id="liveGlowGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#E08A52" stop-opacity="0.35"/>
+                                        <stop offset="100%" stop-color="#241816" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#liveGlowGrad)" id="live-glow-ring"/>
+                                <g id="live-candle-base" transform="translate(100, 140)">
+                                    <rect x="-15" y="0" width="30" height="30" fill="#3D302D" rx="3"/>
+                                    <line x1="0" y1="0" x2="0" y2="-10" stroke="#FFF" stroke-width="2"/>
+                                </g>
+                                <g id="live-flame-group" transform="translate(100, 125)">
+                                    <!-- Flame shapes -->
+                                    <path d="M0,-50 C12,-30 25,-12 25,10 C25,28 12,38 0,38 C-12,38 -25,28 -25,10 C-25,-12 -12,-30 0,-50Z" fill="url(#liveFlameGrad)" class="reactive-flame-path" id="flame-outer-path"/>
+                                    <circle cx="0" cy="15" r="5" fill="#FFF"/>
+                                </g>
+                            </svg>
+                            <div class="candle-helper-text" data-i18n="candle-helper">El Logos responde a tu voz.</div>
+                            <button id="mic-toggle-btn" class="btn btn-secondary btn-sm" style="margin-top: 10px;" data-i18n="mic-activate">Habilitar Micrófono</button>
+                        </div>
+                    </div>
+
+                    <!-- Synced Timer and Control Row -->
+                    <div class="circle-controls">
+                        <div class="timer-display">
+                            <span class="timer-minutes" id="timer-minutes">12</span>:<span class="timer-seconds" id="timer-seconds">00</span>
+                        </div>
+                        <div class="role-shift-box">
+                            <span class="role-hint" id="role-phase-hint" data-i18n="role-phase-title">Ronda actual: Proponente</span>
+                            <button id="rotate-role-btn" class="btn btn-secondary btn-sm" data-i18n="btn-next-role">Rotar Roles</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Context Panel: Active Role Dashboard & Scribe Notepad -->
+                <div class="circle-sidebar">
+                    <!-- Role instructions card -->
+                    <div class="dash-card instructions-card" id="active-role-instructions-card">
+                        <span class="role-badge" id="circle-role-badge">ROL I</span>
+                        <h3 class="role-card-title" id="circle-role-title">Proponente</h3>
+                        <p class="role-card-desc" id="circle-role-desc">Presenta tu dilema con total honestidad. No justifiques ni defiendas; simplemente expón los hechos y las fuerzas en conflicto bajo la lente de la virtud elegida.</p>
+                        <div class="role-associated-virtue-box">
+                            <strong data-i18n="circle-virtue-label">Virtud Primaria:</strong>
+                            <span id="circle-role-virtue">Presencia</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Scribe's Scroll Panel -->
+                    <div class="dash-card scribe-pad-card">
+                        <h3 class="card-title" data-i18n="scribepad-title">El Pergamino en Vivo (Scribe Pad)</h3>
+                        <p class="card-subtitle" data-i18n="scribepad-sub">El Escriba captura aquí las revelaciones clave. Solo editable en el rol de Escriba.</p>
+                        
+                        <textarea id="live-scribe-textarea" class="form-input form-textarea live-scribe-pad" placeholder="Escribe aquí las frases exactas y giros del diálogo..." readonly></textarea>
+                        <div class="scribe-disclaimer" id="scribe-pad-disclaimer" data-i18n="scribe-disclaim">Solo el Escriba activo puede escribir en el pergamino.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="wrap">
+            <p data-i18n="foot-copyright">© 2026 Co-Virtue · co-virtue.com</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal Overlay -->
+    <div id="auth-modal" class="auth-modal-overlay" style="display: none;">
+        <div class="auth-modal-card">
+            <button id="auth-close-btn" class="auth-close-btn" aria-label="Cerrar modal">✕</button>
+                <div class="auth-modal-header">
+                    <img src="../assets/SVG/Asset 2.svg" class="auth-brand-logo" alt="Co-Virtue" width="162" height="36">
+                    <h3 id="auth-modal-title" data-i18n="auth-title-login">Iniciar Sesión</h3>
+                    <p id="auth-modal-sub" data-i18n="auth-sub-login">Sincroniza tus dilemas y brújula con la nube.</p>
+                </div>
+                
+                <form id="auth-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="auth-email" class="form-label" data-i18n="auth-label-email">Correo Electrónico</label>
+                        <input type="email" id="auth-email" class="form-input" required placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password" class="form-label" data-i18n="auth-label-password">Contraseña</label>
+                        <input type="password" id="auth-password" class="form-input" required placeholder="••••••••" minlength="6" autocomplete="current-password">
+                    </div>
+                <div id="auth-error-msg" class="auth-error-message" style="display: none;"></div>
+                
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block" data-i18n="auth-btn-submit">Entrar</button>
+            </form>
+            
+            <div class="auth-modal-footer">
+                <a href="#" id="auth-toggle-link" data-i18n="auth-toggle-signup">¿No tienes una cuenta? Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
